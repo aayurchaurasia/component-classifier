@@ -1,3 +1,6 @@
+gradio
 pillow
 pytest
 ruff
+torch
+torchvision
