@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-As of the initial setup, this repository has no source code or tests: only a title-only `README.md`, a Python `.gitignore`, and `requirements.txt` (pytest, unpinned). There is no architecture, package layout, linter, or build configuration yet. What "component" means here and how classification should work are not documented, so ask rather than assume. Replace this section with an architecture overview once code exists.
+`prepare_data.py` splits images of electronic components from `data/raw/<class>/` into `data/split/<train|val|test>/<class>/` (70/15/15, stratified, fixed seed). It deletes and rebuilds `data/split` on each run and must never change `data/raw`. Both `data/` and `models/` are gitignored. There is no model or training code yet.
 
 ## Commands
 
@@ -14,10 +14,12 @@ Python 3.12, with a virtualenv in `.venv` (gitignored). From PowerShell:
 python -m venv .venv                                      # only if .venv is missing
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pytest                            # all tests
+.venv\Scripts\python -m ruff check .                      # lint
+.venv\Scripts\python prepare_data.py                      # rebuild data/split
 .venv\Scripts\python -m pytest path\to\test_file.py::test_name   # single test
 ```
 
-Running pytest as `python -m pytest` puts the repo root on `sys.path`, which matters because the project is not an installable package.
+`pytest.ini` puts the repo root on `sys.path`, which matters because the project is not an installable package.
 
 ## Rules
 
