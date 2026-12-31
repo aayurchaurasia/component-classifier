@@ -22,3 +22,10 @@
 - Most confused: transformer called solenoid (8), LED called solenoid (5)
 - Why I think that happened: Solenoids and transformers can look similar, LEDs could have had similar surroundings in some images with the solenoids. One possible issue is that the solenoid images were low resolution, this could contribute to misses.
 - What I would try next: Add in more unique pictures for each of them, as well as various backgrounds so that the model doesnt memorize the surroundings.
+
+## App testing
+- Normal photo: Normal LED -> 100%
+- Blurry photo: Top guesses for a blurry microchip image --> 90% LED, 10% Microchip
+- Odd angle: Top guess for odd angle of transistor (upside down) --> 99% transistor, 1% microchip
+- Coin (not a component): 80% microchip, 9% transistor, 7% solenoid 
+- What I learned: Without ample data and exmaples, training a model will result in error for odd images. So to account for that, the images a model gets trained on should include odd types, non types, and obvious types 
