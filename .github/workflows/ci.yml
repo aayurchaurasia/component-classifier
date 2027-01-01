@@ -13,8 +13,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # Keep these versions the same as in requirements.txt.
       # CPU-only builds: the default Linux ones include several GB of CUDA libraries.
-      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements.txt ruff pytest
       - run: ruff check .
       - run: pytest -q
