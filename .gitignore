@@ -225,3 +225,6 @@ __marimo__/
 # Project data and trained models
 /data/
 /models/
+
+# Gradio local files
+.gradio/

@@ -24,3 +24,21 @@ def test_model_output_shape_and_probabilities() -> None:
     assert probabilities.shape == (1, 5)
     # Floating-point rounding means the sum is only approximately 1.
     assert probabilities.sum().item() == pytest.approx(1.0, abs=1e-5)
+
+
+@pytest.mark.parametrize(
+    ("filename", "expected"),
+    [
+        ("LED052.jpg", "LED"),
+        ("microchip013.jpg", "microchip"),
+        ("transistor_1_22.jpeg", "transistor"),
+    ],
+)
+def test_example_images_are_classified_correctly(filename: str, expected: str) -> None:
+    """Catches wrong weights or class names in the wrong order."""
+    with Image.open(app.EXAMPLES_DIR / filename) as image:
+        probabilities = app.predict(image)
+
+    assert probabilities is not None
+    # The predicted class is the one with the highest probability.
+    assert max(probabilities, key=probabilities.get) == expected
